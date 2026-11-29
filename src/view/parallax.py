@@ -10,7 +10,7 @@ def get_camera_position(position, camera_offset_y_cm):
 
     # Converting webcam coordinates to Panda3D's default coordinates
     camera_x = x * 1.5 # REMOVE THE 1.5 to TEST NORMAL VERSION
-    camera_y = -z
+    camera_y = -z * 1.5 # REMOVE THE 1.5 to TEST NORMAL VERSION
     camera_z = y + camera_offset_y_cm 
 
     return camera_x, camera_y, camera_z
