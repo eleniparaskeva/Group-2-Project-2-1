@@ -9,7 +9,7 @@
     "hvid_cm": 1.17,
     "focal_px": 486.3,
     "show_visualization": true,
-    "logging_enabled": true,
+    "logging_enabled": false,
     "model_path": "face_landmarker.task",
     "model_url": "https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task",
     "smoothing": {
