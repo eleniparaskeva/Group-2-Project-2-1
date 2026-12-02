@@ -1,3 +1,4 @@
+import argparse
 import threading
 import time
 from panda3d.core import ClockObject
@@ -57,6 +58,15 @@ def eye_tracking(config, logger):
 
 def main():
     config = open_config()
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--smoother", choices=config["smoothing"]["cycle_order"],
+                        help="Initial smoothing method for this run")
+    parser.add_argument("--experiment_name", help="Filename prefix for this experiment's results")
+    args = parser.parse_args()
+    if args.experiment_name is not None and (not args.experiment_name or "/" in args.experiment_name or "\\" in args.experiment_name):
+        parser.error("--experiment_name must be a nonempty filename prefix without directory separators")
+    if args.smoother is not None:
+        config["smoothing"]["initial_method"] = args.smoother
 
     # screen values are in config.json now
     screen_width_cm = config["screen_width_cm"]
@@ -67,6 +77,8 @@ def main():
     experiment_config = None
     if config["logging_enabled"]:
         experiment_config = load_experiment_config()
+        if args.experiment_name is not None:
+            experiment_config["experiment"] = args.experiment_name
         logger = Logger(config, experiment_config)
 
     app = HeartApp(
